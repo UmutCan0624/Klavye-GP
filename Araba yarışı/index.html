@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klavye Rallisi - Hızlı Yazma Yarışı</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- GİRİŞ EKRANI -->
+    <section id="start-screen" class="card">
+      <h1>🏁 Klavye GP</h1>
+      <p class="subtitle">Kelimeleri doğru ve hızlı yaz, rakiplerini geride bırak!</p>
+
+      <div class="preview-box">
+        <div id="car-preview"></div>
+      </div>
+
+      <div class="option-group">
+        <label>Araba Rengi Seç:</label>
+        <div id="color-picker" class="color-picker"></div>
+      </div>
+
+      <div class="option-group">
+        <label>Zorluk Seviyesi:</label>
+        <div class="difficulty-picker">
+          <button class="diff-btn active" data-diff="kolay">Kolay</button>
+          <button class="diff-btn" data-diff="orta">Orta</button>
+          <button class="diff-btn" data-diff="zor">Zor</button>
+        </div>
+      </div>
+
+      <button id="start-btn" class="primary-btn">BAŞLA</button>
+    </section>
+
+    <!-- YARIŞ EKRANI -->
+    <section id="game-screen" class="card hidden">
+      <div class="stats-bar">
+        <div>Hız: <strong id="wpm-display">0</strong> WPM</div>
+        <div>Doğruluk: <strong id="acc-display">100%</strong></div>
+        <div>Kelime: <strong id="progress-display">0 / 20</strong></div>
+      </div>
+
+      <div class="track">
+        <div class="finish-line"></div>
+
+        <div class="lane">
+          <span class="lane-label">SEN</span>
+          <div id="player-car" class="car"></div>
+        </div>
+        <div class="lane">
+          <span class="lane-label">RAKİP 1</span>
+          <div id="bot1-car" class="car"></div>
+        </div>
+        <div class="lane">
+          <span class="lane-label">RAKİP 2</span>
+          <div id="bot2-car" class="car"></div>
+        </div>
+
+        <div id="countdown" class="countdown hidden">3</div>
+      </div>
+
+      <div id="word-row" class="word-row"></div>
+
+      <input
+        type="text"
+        id="word-input"
+        class="word-input"
+        placeholder="Yarış başladığında buraya yaz..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        disabled
+      />
+    </section>
+	<!-- BİTİŞ EKRANI -->
+	    <section id="result-screen" class="card hidden">
+	      <h2 id="result-title">🏆 Kazandınız!</h2>
+	      <div class="result-stats">
+	        <p>Hızın: <strong id="final-wpm">0</strong> WPM</p>
+	        <p>Doğruluk: <strong id="final-acc">100%</strong></p>
+	        <p>Zorluk: <strong id="final-diff">Kolay</strong></p>
+	      </div>
+	      <div class="result-actions">
+	        <button id="menu-btn" class="primary-btn">Devam Et</button>
+	      </div>
+	    </section>
+   
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
